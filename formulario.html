@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Formulario</title>
+    <style>
+    body {
+        font-family: Arial, sans-serif;
+        margin: 20px;
+    }
+
+    form div {
+        border: 1px solid #000000;
+        padding: 15px;
+        margin-bottom: 20px;
+    }
+
+    label {
+        display: inline-block;
+        margin: 5px 0;
+    }
+
+    textarea {
+        margin: 5px 0 10px 0;
+        padding: 6px;
+        width: 250px;
+        max-width: 100%;
+        height: 80px;
+        resize: vertical;
+    }
+    </style>
+
+<script>
+function validacion() {
+
+    let errores = [];
+    let primeroErroneo = null;
+
+    const nombre = document.getElementById("nombre");
+    const apellido1 = document.getElementById("apellido1");
+    const apellido2 = document.getElementById("apellido2");
+    const direccion = document.getElementById("direccion");
+    const contraseña = document.getElementById("contraseña");
+    const telefono = document.getElementById("telefono");
+    const email = document.getElementById("email");
+    const comentario = document.getElementById("comentario");
+    const estudios = document.querySelector("input[name='estudios']:checked");
+
+
+    const regex_email = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;
+    const regex_telefono = /^\d{9}$/;
+
+
+    function marcarError(campo, mensaje) {
+        errores.push(mensaje);
+        if (!primeroErroneo) {
+            primeroErroneo = campo;
+        }
+    }
+    if (nombre.value.trim() === "") {
+        marcarError(nombre, "El nombre es obligatorio.");
+    }
+    if (apellido1.value.trim() === "") {
+        marcarError(apellido1, "El primer apellido es obligatorio.");
+    }
+    if (apellido2.value.trim() === "") {
+        marcarError(apellido2, "El segundo apellido es obligatorio.");
+    }
+    if (contraseña.value.trim() === "") {
+        marcarError(contraseña, "La contraseña es obligatorio.");
+    }
+    if (direccion.value.trim() === "") {
+        marcarError(direccion, "La dirección es obligatoria.");
+    }
+    if (!estudios) {
+        marcarError(document.getElementsByName("estudios")[0], "Debe seleccionar un nivel de estudios.");
+    }
+
+    if (comentario.value.trim() === "") {
+    marcarError(comentario, "Debe escribir un comentario u opinión.");
+    }
+
+    if (!regex_telefono.test(telefono.value.replace(/\s+/g, ''))){
+        marcarError(telefono, "El teléfono debe tener exactamente 9 dígitos (solo números).");
+    }
+
+    if (!regex_email.test(email.value.trim())) {
+        marcarError(email, "El email no tiene un formato válido.");
+    }
+
+    if (errores.length > 0) {
+        alert("Errores encontrados:\n\n" + errores.join("\n"));
+        primeroErroneo.focus();
+    } else {
+        alert("Datos enviados correctamente");
+    }
+}
+</script>
+
+</head>
+<body>
+
+    <form action="javascript:validacion()" method="post">
+
+        <div>
+            <label for="nombre">Nombre*:</label>
+            <input type="text" id="nombre" name="nombre">
+
+            <label for="apellido1">Primer apellido*:</label>
+            <input type="text" id="apellido1" name="apellido1">
+
+            <label for="apellido2">Segundo apellido*:</label>
+            <input type="text" id="apellido2" name="apellido2"><br>
+
+            <label for="direccion">Dirección*:</label>
+            <input type="text" id="direccion" name="direccion" placeholder="calle o plaza, número y piso"><br>
+
+            <label for="telefono">Teléfono*:</label>
+            <input type="text" id="telefono" name="telefono" placeholder="123 33 33 33"><br>
+
+            <label for="email">E-mail*:</label>
+            <input type="text" id="email" name="email" placeholder="ejemplo@ejemplo.com"><br>
+
+            <label>Contraseña*:</label>
+            <input type="password" id="contraseña" name="contraseña"><br>
+
+            <label>Sexo:</label><br>
+            <label><input type="radio" name="sexo" value="varon"> Varón</label><br>
+            <label><input type="radio" name="sexo" value="mujer"> Mujer</label>
+        </div>
+
+        <div>
+            <label>Nivel de estudios:</label><br>
+            <label><input type="radio" name="estudios" value="certificado" checked> Certificado escolar</label><br>
+            <label><input type="radio" name="estudios" value="eso"> Graduado en E.S.O</label><br>
+            <label><input type="radio" name="estudios" value="bach_fp"> Bachiller - Formación Profesional</label><br>
+            <label><input type="radio" name="estudios" value="diplomado"> Diplomado</label><br>
+            <label><input type="radio" name="estudios" value="lic_doctorado"> Licenciado o Doctorado</label><br>
+
+            <br>
+            <label>Recibir artículos sobre los siguientes temas:</label><br>
+            <label><input type="checkbox" name="intereses" value="musica"> Música</label><br>
+            <label><input type="checkbox" name="intereses" value="deportes"> Deportes</label><br>
+            <label><input type="checkbox" name="intereses" value="cine"> Cine</label><br>
+            <label><input type="checkbox" name="intereses" value="libros"> Libros</label><br>
+            <label><input type="checkbox" name="intereses" value="ciencia"> Ciencia</label><br>
+        </div>
+
+        <div>
+            <label>Frecuencia con la que se recibira la revista:</label><br>
+            <select id="frecuencia" name="frecuencia">
+                <option value="semanal">Semanal</option>
+                <option value="mensual">Mensual</option>
+            </select>
+
+            <p>Puedes mandar tu artículo sobre cualquier tema de los que tratamos. Nosotros lo valoraremos para que pueda ser publicado</p>
+
+            <label for="archivo">Mandar artículo:</label>
+            <input type="file" id="archivo" name="archivo">
+
+            <p>Si deseas mandar simplemente  una opinion o comentario escribelo aquí: *</p>
+            <textarea id="comentario" name="comentario" placeholder="Escribe tu comentario..."></textarea>
+        </div>
+
+        <div>
+            <label>Borrar todos los datos del formulario y volver a empezar</label><br>
+            <button type="reset">Borrar Todo</button>
+        </div>
+
+        <div>
+            <label>Enviar formulario por correo electronico: Al pulsar en el botón se abrirá la página de envio de correo: en esa página pulsa en enviar</label><br>
+            <button type="submit">Enviar por Correo</button>
+        </div>
+    </form>
+</body>
+</html>
